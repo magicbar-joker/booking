@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>予約 | Magic Bar JOKER</title>
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+:root{--ink:#1c1719;--muted:#776e72;--line:#e7e0e1;--enji:#7a1f2b;--enji2:#a8323f;
+--pend:#b07a12;--pendbg:#fff4dc;--ok:#1f7a45;--okbg:#e6f5ec;--prop:#2b5fb3;--propbg:#e8effb;--x:#8a8a8a;--xbg:#efefef}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;font-size:15px;line-height:1.6;background:#fff;display:flex;flex-direction:column}
+.apphd{position:relative;text-align:center;padding:10px 14px 8px;border-bottom:1px solid var(--line)}
+.apphd .t{font-weight:700;font-size:16px;line-height:1.3}.apphd .s{font-size:11.5px;color:var(--muted)}
+.lang{position:absolute;right:10px;top:12px;display:flex;gap:4px}
+.lang button{font:inherit;font-size:11.5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:2px 9px}
+.lang button[aria-pressed=true]{border-color:var(--enji);color:var(--enji);font-weight:700}
+.slabels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);background:#f3f0ef;padding:8px 14px}
+.slabels span.on{color:var(--enji);font-weight:700}
+.scr{padding:14px;flex:1;overflow:auto;-webkit-overflow-scrolling:touch}
+.tabbar{display:flex;border-top:1px solid var(--line);background:#fafafa;padding-bottom:env(safe-area-inset-bottom)}
+.tabbar button{flex:1;border:none;background:none;font:inherit;font-size:11.5px;padding:8px 4px 10px;color:#555;line-height:1.3}
+.tabbar button .ic{display:block;font-size:20px;line-height:1.2}
+.tabbar button[aria-pressed=true]{color:var(--enji);font-weight:700}
+h2{font-size:18px;margin:2px 0 6px}h3{font-size:14.5px;margin:16px 0 6px}
+.sub{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+.opt{display:flex;gap:12px;width:100%;text-align:left;font:inherit;background:none;border:none;border-bottom:1px solid var(--line);padding:14px 2px;color:inherit}
+.opt .rd{width:22px;height:22px;border-radius:50%;border:2px solid #aaa;flex:none;margin-top:30px}
+.opt[aria-pressed=true] .rd{border-color:var(--enji);background:var(--enji);box-shadow:inset 0 0 0 4px #fff}
+.tg{display:inline-block;font-size:11px;border:1px solid var(--line);padding:0 6px;margin-right:4px;color:var(--muted)}
+.tg.r{background:var(--enji2);color:#fff;border-color:var(--enji2)}
+.nm{font-size:15px;margin:6px 0 2px}
+.pr{color:var(--enji2);font-weight:700;font-size:18px;display:flex;justify-content:space-between;align-items:baseline}
+.pr small{color:var(--ink);font-weight:400;font-size:13px}
+.cd{font-size:12.5px}.cd span{color:var(--enji2)}
+.cal{border:1px solid var(--line);border-radius:14px;padding:8px}
+.calhead{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 8px;font-weight:700}
+.calhead button{border:none;background:none;font-size:20px;color:var(--enji);padding:0 8px}
+.calhead button[disabled]{color:#ddd}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.w{font-size:11px;color:var(--muted);padding:2px 0}.w.sat{color:#2b5fb3}.w.sun{color:#b3262b}
+.day{border:none;background:#faf8f7;border-radius:10px;padding:5px 0 4px;font:inherit;font-size:14px;line-height:1.15;min-height:46px;color:inherit}
+.day small{display:block;font-size:9.5px;color:var(--muted)}
+.day[disabled]{background:none;color:#c7bfc1}
+.day[aria-pressed=true]{background:var(--enji);color:#fff}.day[aria-pressed=true] small{color:#f5dfe2}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;color:inherit}
+.chip[aria-pressed=true]{border-color:var(--enji);background:#fbf1f2;color:var(--enji);font-weight:700}
+label.f{display:block;font-weight:700;font-size:13.5px;margin:14px 0 5px}
+label.f span{font-weight:400;color:var(--muted);font-size:12px}
+input[type=text],textarea,select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:inherit}
+textarea{min-height:70px}
+.btn{display:inline-block;border:none;border-radius:999px;padding:12px 18px;font:inherit;font-weight:700;text-align:center;text-decoration:none}
+.btn.p{background:var(--enji);color:#fff}.btn.o{background:#fff;color:var(--enji);border:1.5px solid var(--enji)}.btn.q{background:none;color:var(--muted);font-weight:500}
+.btn.block{display:block;width:100%;margin-top:8px}.btn.s{padding:7px 12px;font-size:13px}
+.btn[disabled]{opacity:.4}
+.sum{background:#faf8f7;border-radius:14px;padding:12px 14px}
+.sum div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.sum div:last-child{border-bottom:none}.sum div span:first-child{color:var(--muted);flex:none}
+.sum div span:last-child{text-align:right;word-break:break-all}
+.note{font-size:12.5px;color:var(--muted)}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px}
+.b-pending,.b-change{background:var(--pendbg);color:var(--pend)}.b-confirmed{background:var(--okbg);color:var(--ok)}
+.b-proposed{background:var(--propbg);color:var(--prop)}.b-cancelled{background:var(--xbg);color:var(--x)}
+.rcard{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
+.rcard .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rcard .when{font-size:17px;font-weight:700;margin:6px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.done{text-align:center;padding:18px 6px}
+.done .ic{width:64px;height:64px;border-radius:50%;background:var(--pendbg);color:var(--pend);display:grid;place-items:center;font-size:30px;margin:6px auto 10px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.modal.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:18px 16px calc(22px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#1c1719;color:#fff;padding:10px 16px;border-radius:12px;font-size:13.5px;display:none;z-index:60;max-width:92vw}
+.center{text-align:center;padding:40px 10px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="apphd"><div class="t" id="title">予約</div><div class="s">Magic Bar JOKER</div>
+  <div class="lang"><button data-l="ja" aria-pressed="true">日本語</button><button data-l="en" aria-pressed="false">EN</button></div></div>
+<div class="slabels" id="slabels"></div>
+<div class="scr" id="scr"><p class="center">読み込み中… / Loading…</p></div>
+<div class="tabbar" id="tabbar">
+  <button data-c="book" aria-pressed="true"><span class="ic">🗓</span><span data-i="tabBook">予約</span></button>
+  <button data-c="mine" aria-pressed="false"><span class="ic">📋</span><span data-i="tabMine">予約確認・キャンセル</span></button>
+</div>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ======== 本番の設定（2か所だけ） ======== */
+var LIFF_ID = '2012831821-YIwAPs4V';          // ミニアプリのLIFF ID
+var API_URL = 'https://script.google.com/macros/s/AKfycbzHzuzldwItv31YCOZnJbSSznyxazFuIZDcsGyupH94O3zxw4rimzKK349ya5ezkJn5dA/exec';          // Apps Script（お客様用デプロイ）の /exec URL
+/* ======================================= */
+
+var I = {
+ ja:{tabBook:'予約',tabMine:'予約確認・キャンセル',titleBook:'予約',titleMine:'予約確認・キャンセル',sl:['種類選択','日時選択','情報入力','予約確認','完了'],
+  chooseType:'ご予約の種類を選択して下さい',type:'ご予約の種類',normal:'通常のご予約',coupon:'優待券をご利用',
+  date:'希望日',time:'希望時間',timeNote:'表示は希望時間です。お席はスタッフが確認してご案内します。',people:'人数',more:'11名以上',bigNote:'11名以上はお席・ご案内方法をスタッフが確認します。',
+  name:'お名前',nameS:'カタカナまたはローマ字',memo:'ご相談事項',memoS:'任意（第2希望・記念日・遅れて合流 など）',serial:'優待券のシリアル番号',
+  next:'次へ',back:'戻る',confirm:'内容の確認',submit:'この内容で申し込む',details:'お客様の情報',
+  pendTitle:'申込を受け付けました',pendBody:'まだ予約は確定していません。スタッフが確認し、LINEで「確定」をお知らせします。',toMine:'予約確認を見る',
+  closed:'休',adj:'調整中',st_pending:'確認待ち',st_confirmed:'確定',st_proposed:'別時間のご提案',st_change:'変更の確認待ち',st_cancelled:'キャンセル済み',
+  map:'地図を開く',reqChange:'変更を希望',cancel:'キャンセル',accept:'この時間で確定する',decline:'辞退する',noRes:'ご予約はありません。',newBook:'新しく予約する',
+  u:'名',code:'受付番号',cancelQ:'このご予約をキャンセルしますか？',cancelYes:'キャンセルする',keep:'やめる',
+  changeTitle:'変更の希望',changeSend:'変更を申し込む',changeNote:'変更はスタッフの確認後に確定します。確定までは元のご予約が有効です。',
+  proposed:'スタッフからのご提案',requested:'変更のご希望',dup:'同じ日の申込がすでにあります。重ねて申し込みますか？',dupYes:'申し込む',
+  addr:'銀座8-7-9 龍真ビル4階',onlyMine:'このLINEアカウントでのご予約だけが表示されます。',fromSched:'出演スケジュールで選んだ日付が入っています。',
+  review:'送信後は「確認待ち」になります。スタッフの確認後に「確定」となり、LINEでお知らせします。',chooseDate:'先に日付を選んでください',
+  required:'必須項目を入力してください',sending:'送信中…',err:'うまく送れませんでした。時間をおいてもう一度お試しください。',
+  e_date:'その日時は選べません。別の日時を選んでください。',e_limit:'お申込み中のご予約が多いため、受け付けできません。お店にご連絡ください。',
+  e_state:'このご予約は状態が変わっています。画面を更新しました。',sent:'送信しました',feeLine:'6,600円（23時までのご入店）／8,800円（23時以降のご入店）',
+  feeNote:'税込・ドリンク代は別',approx:'約60分',couponPrice:'優待券の内容による',couponReq:'シリアル番号の入力が必要です',
+  charge:'料金：',other:'その他：',cond:'条件：',all:'全員',show:'ショー',drinks:'ドリンク別',voucher:'優待券'},
+ en:{tabBook:'Book',tabMine:'My bookings',titleBook:'Book',titleMine:'My bookings',sl:['Type','Date','Details','Review','Done'],
+  chooseType:'Choose a booking type',type:'Booking type',normal:'Regular booking',coupon:'With a guest voucher',
+  date:'Date',time:'Preferred time',timeNote:'Times are preferences. Our staff will confirm your seats.',people:'Guests',more:'11+',bigNote:'For 11+ guests, our staff will check seating.',
+  name:'Name',nameS:'Name for the booking',memo:'Notes',memoS:'Optional (2nd choice, celebration, etc.)',serial:'Voucher serial number',
+  next:'Next',back:'Back',confirm:'Review',submit:'Send request',details:'Your details',
+  pendTitle:'Request received',pendBody:'Not confirmed yet. Our staff will check and notify you on LINE when it is confirmed.',toMine:'View my bookings',
+  closed:'Closed',adj:'TBA',st_pending:'Awaiting confirmation',st_confirmed:'Confirmed',st_proposed:'New time proposed',st_change:'Change requested',st_cancelled:'Cancelled',
+  map:'Open map',reqChange:'Request change',cancel:'Cancel',accept:'Confirm this time',decline:'Decline',noRes:'No bookings yet.',newBook:'Make a booking',
+  u:'',code:'Ref.',cancelQ:'Cancel this booking?',cancelYes:'Cancel booking',keep:'Keep',
+  changeTitle:'Request a change',changeSend:'Send change request',changeNote:'Changes are final after staff confirmation. Your current booking stays valid until then.',
+  proposed:'Proposed by staff',requested:'Requested',dup:'You already have a request on this date. Send another?',dupYes:'Send',
+  addr:'4F Ryushin Bldg, 8-7-9 Ginza, Chuo-ku, Tokyo',onlyMine:'Only bookings made with this LINE account are shown.',fromSched:'Date carried over from the show schedule.',
+  review:'After sending, the status is "Awaiting confirmation" until our staff confirms it on LINE.',chooseDate:'Choose a date first',
+  required:'Please fill in the required fields',sending:'Sending…',err:'Could not send. Please try again later.',
+  e_date:'That date/time is not available. Please choose another.',e_limit:'You have too many open requests. Please contact us.',
+  e_state:'This booking has changed. The screen has been refreshed.',sent:'Sent',feeLine:'¥6,600 if you arrive by 23:00, ¥8,800 after 23:00',
+  feeNote:'Tax included, drinks extra',approx:'about 60 min',couponPrice:'As per voucher',couponReq:'Voucher serial number required',
+  charge:'Charge: ',other:'Note: ',cond:'Required: ',all:'All',show:'Show',drinks:'Drinks extra',voucher:'Voucher'}
+};
+var L = 'ja', TAB = 'book', DAYS = [], MINE = [], idToken = null, B, monthOffset = 0;
+var WD = { ja: ['日','月','火','水','木','金','土'], en: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] };
+var MEN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function t(k) { return I[L][k] || k; }
+function $(s, r) { return (r || document).querySelector(s); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function fmtD(iso) { var d = new Date(iso + 'T12:00:00'); return L === 'en' ? WD.en[d.getDay()] + ', ' + MEN[d.getMonth()] + ' ' + d.getDate() : (d.getMonth() + 1) + '月' + d.getDate() + '日（' + WD.ja[d.getDay()] + '）'; }
+function toast(m) { var e = $('#toast'); e.textContent = m; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(function () { e.style.display = 'none'; }, 3000); }
+function modal(h) { $('#sheet').innerHTML = h; $('#modal').classList.add('on'); }
+function close() { $('#modal').classList.remove('on'); }
+$('#modal').addEventListener('click', function (e) { if (e.target.id === 'modal') close(); });
+function badge(s) { return '<span class="badge b-' + s + '">' + t('st_' + s) + '</span>'; }
+function row(a, b) { return '<div><span>' + a + '</span><span>' + b + '</span></div>'; }
+function day(iso) { return DAYS.filter(function (d) { return d.date === iso; })[0]; }
+
+function api(body) {
+  body.idToken = idToken;
+  return fetch(API_URL, { method: 'POST', body: JSON.stringify(body) })   // text/plain で送る（事前確認なしで届く形）
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (!j.ok && j.error === 'auth') { liff.logout(); liff.login({ redirectUri: location.href }); throw new Error('auth'); }
+      return j;
+    });
+}
+function errMsg(e) { return { date: t('e_date'), limit: t('e_limit'), state: t('e_state'), name: t('required'), serial: t('required'), people: t('required') }[e] || t('err'); }
+
+function resetB(date) { B = { step: 1, type: null, date: date || null, time: null, people: null, name: '', memo: '', serial: '', fromSched: !!date, key: 'k' + Date.now() + Math.random().toString(36).slice(2, 8) }; }
+
+/* ---------------- 予約 ---------------- */
+function renderBook() {
+  var s = $('#scr'); $('#slabels').style.display = 'flex';
+  $('#slabels').innerHTML = t('sl').map(function (x, i) { return '<span class="' + (i + 1 === B.step ? 'on' : '') + '">' + x + '</span>'; }).join('');
+  if (B.step === 1) {
+    s.innerHTML = '<h2 style="text-align:center">' + t('chooseType') + '</h2>' +
+      '<button class="opt" data-t="normal" aria-pressed="' + (B.type === 'normal') + '"><span class="rd"></span><span style="flex:1"><span class="tg r">' + t('all') + '</span><span class="tg">' + t('show') + '</span><span class="tg">' + t('drinks') + '</span>' +
+      '<div class="nm">' + t('normal') + '</div><div class="pr">' + (L === 'ja' ? '6,600円〜' : 'From ¥6,600') + '<small>' + t('approx') + '</small></div>' +
+      '<div class="cd"><span>' + t('charge') + '</span>' + t('feeLine') + '</div><div class="cd"><span>' + t('other') + '</span>' + t('feeNote') + '</div></span></button>' +
+      '<button class="opt" data-t="coupon" aria-pressed="' + (B.type === 'coupon') + '"><span class="rd"></span><span style="flex:1"><span class="tg r">' + t('voucher') + '</span>' +
+      '<div class="nm">' + t('coupon') + '</div><div class="pr">' + t('couponPrice') + '<small>' + t('approx') + '</small></div>' +
+      '<div class="cd"><span>' + t('cond') + '</span>' + t('couponReq') + '</div></span></button>' +
+      '<button class="btn p block" id="n1" ' + (B.type ? '' : 'disabled') + '>' + t('next') + '</button>';
+    s.querySelectorAll('.opt').forEach(function (b) { b.onclick = function () { B.type = b.dataset.t; renderBook(); }; });
+    $('#n1').onclick = function () { B.step = 2; renderBook(); };
+  } else if (B.step === 2) {
+    var d = B.date && day(B.date);
+    s.innerHTML = '<h2>' + t('date') + '</h2>' + (B.fromSched ? '<p class="sub">' + t('fromSched') + '</p>' : '') + calHTML() +
+      '<h3>' + t('time') + '</h3><p class="sub">' + t('timeNote') + '</p><div class="chips" id="tc">' +
+      (d ? d.times.map(function (x) { return '<button class="chip" data-v="' + x + '" aria-pressed="' + (B.time === x) + '">' + x + '</button>'; }).join('') : '<span class="note">' + t('chooseDate') + '</span>') + '</div>' +
+      '<h3>' + t('people') + '</h3><div class="chips" id="pc">' + [1,2,3,4,5,6,7,8,9,10].map(function (n) { return '<button class="chip" data-v="' + n + '" aria-pressed="' + (B.people == n) + '">' + n + '</button>'; }).join('') +
+      '<button class="chip" data-v="11+" aria-pressed="' + (B.people === '11+') + '">' + t('more') + '</button></div>' + (B.people === '11+' ? '<p class="note">' + t('bigNote') + '</p>' : '') +
+      '<button class="btn p block" id="n2" ' + (B.date && B.time && B.people ? '' : 'disabled') + '>' + t('next') + '</button><button class="btn q block" id="b2">' + t('back') + '</button>';
+    bindCal(function (iso) { B.date = iso; var dd = day(iso); if (!dd || dd.times.indexOf(B.time) < 0) B.time = null; renderBook(); });
+    s.querySelectorAll('#tc .chip').forEach(function (b) { b.onclick = function () { B.time = b.dataset.v; renderBook(); }; });
+    s.querySelectorAll('#pc .chip').forEach(function (b) { b.onclick = function () { B.people = b.dataset.v === '11+' ? '11+' : String(b.dataset.v); renderBook(); }; });
+    $('#n2').onclick = function () { B.step = 3; renderBook(); }; $('#b2').onclick = function () { B.step = 1; renderBook(); };
+  } else if (B.step === 3) {
+    s.innerHTML = '<h2>' + t('details') + '</h2><label class="f">' + t('name') + ' <span>' + t('nameS') + '</span></label><input type="text" id="fn" maxlength="40" autocomplete="name" value="' + esc(B.name) + '">' +
+      (B.type === 'coupon' ? '<label class="f">' + t('serial') + '</label><input type="text" id="fs" maxlength="40" value="' + esc(B.serial) + '">' : '') +
+      '<label class="f">' + t('memo') + ' <span>' + t('memoS') + '</span></label><textarea id="fm" maxlength="300">' + esc(B.memo) + '</textarea>' +
+      '<button class="btn p block" id="n3">' + t('confirm') + '</button><button class="btn q block" id="b3">' + t('back') + '</button>';
+    $('#n3').onclick = function () {
+      B.name = $('#fn').value.trim(); B.memo = $('#fm').value.trim(); if ($('#fs')) B.serial = $('#fs').value.trim();
+      if (!B.name || (B.type === 'coupon' && !B.serial)) { toast(t('required')); return; } B.step = 4; renderBook(); };
+    $('#b3').onclick = function () { B.step = 2; renderBook(); };
+  } else if (B.step === 4) {
+    s.innerHTML = '<h2>' + t('confirm') + '</h2><div class="sum">' + row(t('type'), B.type === 'coupon' ? t('coupon') : t('normal')) + row(t('date'), fmtD(B.date)) + row(t('time'), B.time) +
+      row(t('people'), B.people + t('u')) + row(t('name'), esc(B.name)) + (B.serial ? row(t('serial'), esc(B.serial)) : '') + (B.memo ? row(t('memo'), esc(B.memo)) : '') + '</div>' +
+      '<p class="note" style="margin-top:10px">' + t('review') + '</p><button class="btn p block" id="sub">' + t('submit') + '</button><button class="btn q block" id="b4">' + t('back') + '</button>';
+    $('#b4').onclick = function () { B.step = 3; renderBook(); };
+    $('#sub').onclick = function () { submit(false); };
+  } else {
+    var r = B.result;
+    s.innerHTML = '<div class="done"><div class="ic">⏳</div><h2>' + t('pendTitle') + '</h2><p>' + t('pendBody') + '</p><div class="sum" style="text-align:left">' +
+      row(t('code'), r.id) + row(t('date'), fmtD(r.date)) + row(t('time'), r.time) + row(t('people'), r.people + t('u')) + row('', badge(r.status)) + '</div>' +
+      '<button class="btn p block" id="tm">' + t('toMine') + '</button></div>';
+    $('#tm').onclick = function () { setTab('mine'); };
+  }
+}
+function submit(force) {
+  var btn = $('#sub'); if (btn) { btn.disabled = true; btn.textContent = t('sending'); }
+  api({ action: 'create', type: B.type, date: B.date, time: B.time, people: B.people, name: B.name, memo: B.memo, serial: B.serial, lang: L, key: B.key, force: force })
+    .then(function (j) {
+      if (j.ok) { B.result = j.item; B.step = 5; renderBook(); return; }
+      if (j.error === 'dupe') {
+        modal('<h3>' + t('dup') + '</h3><button class="btn p block" id="dy">' + t('dupYes') + '</button><button class="btn q block" id="dn">' + t('keep') + '</button>');
+        $('#dy').onclick = function () { close(); submit(true); }; $('#dn').onclick = function () { close(); renderBook(); }; return;
+      }
+      toast(errMsg(j.error)); if (j.error === 'date') { B.step = 2; B.time = null; loadDays().then(renderBook); } else renderBook();
+    }).catch(function (e) { if (e.message !== 'auth') { toast(t('err')); renderBook(); } });
+}
+function calHTML() {
+  var base = new Date(); base = new Date(base.getFullYear(), base.getMonth() + monthOffset, 1);
+  var y = base.getFullYear(), m = base.getMonth(), first = base.getDay(), n = new Date(y, m + 1, 0).getDate();
+  var lastDay = DAYS.length ? DAYS[DAYS.length - 1].date : '';
+  var h = '<div class="cal"><div class="calhead"><button id="pm" ' + (monthOffset <= 0 ? 'disabled' : '') + '>‹</button><span>' + (L === 'ja' ? y + '年' + (m + 1) + '月' : MEN[m] + ' ' + y) + '</span>' +
+    '<button id="nm" ' + (lastDay && lastDay.slice(0, 7) <= (y + '-' + ('0' + (m + 1)).slice(-2)) ? 'disabled' : '') + '>›</button></div><div class="calgrid">';
+  WD[L].forEach(function (w, i) { h += '<div class="w ' + (i === 0 ? 'sun' : i === 6 ? 'sat' : '') + '">' + w + '</div>'; });
+  for (var i = 0; i < first; i++) h += '<div></div>';
+  for (var d = 1; d <= n; d++) {
+    var iso = y + '-' + ('0' + (m + 1)).slice(-2) + '-' + ('0' + d).slice(-2), inf = day(iso), ok = inf && !inf.closed && inf.times.length;
+    var lab = !inf ? '' : inf.closed ? t('closed') : inf.tba ? t('adj') : inf.note ? (L === 'ja' ? inf.note : inf.note.replace(/(\d+)時開店/, 'Opens $1:00')) : '';
+    h += '<button class="day" data-d="' + iso + '" ' + (ok ? '' : 'disabled') + ' aria-pressed="' + (B.date === iso) + '">' + d + '<small>' + lab + '</small></button>';
+  }
+  return h + '</div></div>';
+}
+function bindCal(onPick) {
+  document.querySelectorAll('.day:not([disabled])').forEach(function (b) { b.onclick = function () { onPick(b.dataset.d); }; });
+  var pm = $('#pm'), nm = $('#nm');
+  if (pm) pm.onclick = function () { monthOffset--; render(); };
+  if (nm) nm.onclick = function () { monthOffset++; render(); };
+}
+
+/* ---------------- 予約確認・キャンセル ---------------- */
+function loadMine() { return api({ action: 'list' }).then(function (j) { MINE = j.ok ? j.items : []; }); }
+function renderMine() {
+  $('#slabels').style.display = 'none';
+  var s = $('#scr'), h = '<p class="sub">' + t('onlyMine') + '</p>';
+  if (!MINE.length) h += '<p>' + t('noRes') + '</p>';
+  MINE.forEach(function (r) {
+    h += '<div class="rcard"><div class="hd">' + badge(r.status) + '<span class="note">' + t('code') + ' ' + r.id + '</span></div>' +
+      '<div class="when">' + fmtD(r.date) + ' ' + r.time + '</div><div>' + r.people + t('u') + ' ・ ' + (r.type === 'coupon' ? t('voucher') : t('normal')) + '</div>' +
+      (r.status === 'proposed' ? '<div class="sum" style="margin-top:8px">' + row(t('proposed'), fmtD(r.propDate) + ' ' + r.propTime) + '</div>' : '') +
+      (r.status === 'change' ? '<div class="sum" style="margin-top:8px">' + row(t('requested'), fmtD(r.reqDate) + ' ' + r.reqTime + ' / ' + r.reqPeople + t('u')) + '</div>' : '') +
+      (r.status !== 'cancelled' ? '<div class="note" style="margin-top:6px">' + t('addr') + '</div>' : '') + '<div class="acts">' +
+      (r.status !== 'cancelled' ? '<a class="btn o s" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Magic+Bar+JOKER+8-7-9+Ginza+Chuo-ku+Tokyo">' + t('map') + '</a>' : '') +
+      (r.status === 'proposed' ? '<button class="btn p s" data-a="accept" data-id="' + r.id + '">' + t('accept') + '</button><button class="btn q s" data-a="decline" data-id="' + r.id + '">' + t('decline') + '</button>' : '') +
+      (r.status === 'pending' || r.status === 'confirmed' ? '<button class="btn o s" data-a="change" data-id="' + r.id + '">' + t('reqChange') + '</button>' : '') +
+      (r.status !== 'cancelled' ? '<button class="btn q s" data-a="cancel" data-id="' + r.id + '">' + t('cancel') + '</button>' : '') + '</div></div>';
+  });
+  h += '<button class="btn p block" id="nb">' + t('newBook') + '</button>';
+  s.innerHTML = h;
+  $('#nb').onclick = function () { resetB(); setTab('book'); };
+  s.querySelectorAll('[data-a]').forEach(function (b) { b.onclick = function () { mineAct(b.dataset.a, MINE.filter(function (r) { return r.id === b.dataset.id; })[0]); }; });
+}
+function doAct(body) {
+  return api(body).then(function (j) { if (!j.ok) toast(errMsg(j.error)); else toast(t('sent')); return loadMine(); })
+    .then(renderMine).catch(function (e) { if (e.message !== 'auth') toast(t('err')); });
+}
+function mineAct(a, r) {
+  if (a === 'cancel') {
+    modal('<h3>' + t('cancelQ') + '</h3><p class="note">' + fmtD(r.date) + ' ' + r.time + '</p><button class="btn p block" id="cy">' + t('cancelYes') + '</button><button class="btn q block" id="cn">' + t('keep') + '</button>');
+    $('#cy').onclick = function () { this.disabled = true; close(); doAct({ action: 'cancel', id: r.id }); }; $('#cn').onclick = close;
+  } else if (a === 'accept') { doAct({ action: 'accept', id: r.id }); }
+  else if (a === 'decline') { doAct({ action: 'decline', id: r.id }); }
+  else if (a === 'change') {
+    var open = DAYS.filter(function (d) { return !d.closed && d.times.length; });
+    modal('<h3>' + t('changeTitle') + '</h3><p class="note">' + t('changeNote') + '</p><label class="f">' + t('date') + '</label><select id="cd">' +
+      open.map(function (d) { return '<option value="' + d.date + '"' + (d.date === r.date ? ' selected' : '') + '>' + fmtD(d.date) + '</option>'; }).join('') + '</select>' +
+      '<label class="f">' + t('time') + '</label><select id="ct"></select><label class="f">' + t('people') + '</label><select id="cp">' +
+      ['1','2','3','4','5','6','7','8','9','10','11+'].map(function (p) { return '<option' + (p === String(r.people) ? ' selected' : '') + '>' + p + '</option>'; }).join('') + '</select>' +
+      '<button class="btn p block" id="cs">' + t('changeSend') + '</button><button class="btn q block" id="cx">' + t('back') + '</button>');
+    function fill() { var d = day($('#cd').value); $('#ct').innerHTML = d.times.map(function (x) { return '<option' + (x === r.time ? ' selected' : '') + '>' + x + '</option>'; }).join(''); }
+    $('#cd').onchange = fill; fill();
+    $('#cs').onclick = function () { this.disabled = true; var body = { action: 'change', id: r.id, date: $('#cd').value, time: $('#ct').value, people: $('#cp').value }; close(); doAct(body); };
+    $('#cx').onclick = close;
+  }
+}
+
+/* ---------------- 共通 ---------------- */
+function setTab(tab) {
+  TAB = tab; if (tab === 'book' && (!B || B.step === 5)) resetB();
+  if (tab === 'mine') { $('#scr').innerHTML = '<p class="center">…</p>'; loadMine().then(render).catch(function () {}); }
+  render();
+}
+function render() {
+  $('#title').textContent = TAB === 'book' ? t('titleBook') : t('titleMine');
+  document.querySelectorAll('#tabbar button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.c === TAB)); });
+  document.querySelectorAll('[data-i]').forEach(function (e) { e.textContent = t(e.dataset.i); });
+  document.querySelectorAll('.lang button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.l === L)); });
+  document.documentElement.lang = L;
+  if (TAB === 'book') renderBook(); else renderMine();
+}
+document.querySelectorAll('#tabbar button').forEach(function (b) { b.onclick = function () { setTab(b.dataset.c); }; });
+document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { L = b.dataset.l; render(); }; });
+function loadDays() { return api({ action: 'days' }).then(function (j) { DAYS = j.days || []; }); }
+
+liff.init({ liffId: LIFF_ID }).then(function () {
+  if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
+  idToken = liff.getIDToken();
+  L = /^ja/i.test(liff.getLanguage() || navigator.language) ? 'ja' : 'en';
+  var q = new URLSearchParams(location.search), date = q.get('date');
+  return loadDays().then(function () {
+    var d = date && day(date);
+    resetB(d && !d.closed ? date : null);
+    if (B.date) { B.step = 1; var now = new Date(); monthOffset = (Number(date.slice(0, 4)) - now.getFullYear()) * 12 + Number(date.slice(5, 7)) - 1 - now.getMonth(); }
+    setTab(q.get('tab') === 'mine' ? 'mine' : 'book');
+  });
+}).catch(function (e) {
+  $('#scr').innerHTML = '<p class="center">LINEアプリから開いてください。<br>Please open this page in the LINE app.</p>';
+});
+</script>
+</body>
+</html>
