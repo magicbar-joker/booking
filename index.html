@@ -95,7 +95,7 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbzHzuzldwItv31YCOZnJbSSzn
 /* ======================================= */
 
 var I = {
- ja:{tabBook:'予約',tabMine:'予約確認・キャンセル',titleBook:'予約',titleMine:'予約確認・キャンセル',sl:['種類選択','日時選択','情報入力','予約確認','完了'],
+ ja:{shareFriend:'友だちに紹介する',shareWith:'一緒に行く方に送る',shareNA:'この端末では紹介機能を使えません',tabBook:'予約',tabMine:'予約確認・キャンセル',titleBook:'予約',titleMine:'予約確認・キャンセル',sl:['種類選択','日時選択','情報入力','予約確認','完了'],
   chooseType:'ご予約の種類を選択して下さい',type:'ご予約の種類',normal:'通常のご予約',coupon:'優待券をご利用',
   date:'希望日',time:'希望時間',timeNote:'ご希望のお時間をお選びください。お席はスタッフが確認してご案内いたします。',people:'人数',more:'11名以上',bigNote:'11名以上はお席・ご案内方法をスタッフが確認します。',
   name:'お名前',nameS:'カタカナまたはローマ字',memo:'ご相談事項',memoS:'任意（第2希望・記念日・遅れて合流 など）',serial:'優待券のシリアル番号',
@@ -113,7 +113,7 @@ var I = {
   e_state:'このご予約は状態が変わっています。画面を更新しました。',sent:'送信しました',feeLine:'6,600円（23時までのご入店）／8,800円（23時以降のご入店）',
   feeNote:'税込・ドリンク代は別',approx:'約60分',couponPrice:'優待券の内容による',couponReq:'シリアル番号の入力が必要です',
   charge:'料金：',other:'その他：',cond:'条件：',all:'全員',show:'ショー',drinks:'ドリンク別',voucher:'優待券'},
- en:{tabBook:'Book',tabMine:'My bookings',titleBook:'Book',titleMine:'My bookings',sl:['Type','Date','Details','Review','Done'],
+ en:{shareFriend:'Share with friends',shareWith:'Send to your companions',shareNA:'Sharing is not available on this device',tabBook:'Book',tabMine:'My bookings',titleBook:'Book',titleMine:'My bookings',sl:['Type','Date','Details','Review','Done'],
   chooseType:'Choose a booking type',type:'Booking type',normal:'Regular booking',coupon:'With a guest voucher',
   date:'Date',time:'Preferred time',timeNote:'Times are preferences. Our staff will confirm your seats.',people:'Guests',more:'11+',bigNote:'For 11+ guests, our staff will check seating.',
   name:'Name',nameS:'Name for the booking',memo:'Notes',memoS:'Optional (2nd choice, celebration, etc.)',serial:'Voucher serial number',
@@ -206,8 +206,9 @@ function renderBook() {
     var r = B.result;
     s.innerHTML = '<div class="done"><div class="ic">⏳</div><h2>' + t('pendTitle') + '</h2><p>' + t('pendBody') + '</p><div class="sum" style="text-align:left">' +
       row(t('code'), r.id) + row(t('date'), fmtD(r.date)) + row(t('time'), r.time) + row(t('people'), r.people + t('u')) + row('', badge(r.status)) + '</div>' +
-      '<button class="btn p block" id="tm">' + t('toMine') + '</button></div>';
+      '<button class="btn p block" id="tm">' + t('toMine') + '</button><button class="btn o block" id="sf">' + t('shareFriend') + '</button></div>';
     $('#tm').onclick = function () { setTab('mine'); };
+    $('#sf').onclick = function () { shareCard(null); };
   }
 }
 function submit(force) {
@@ -246,6 +247,38 @@ function bindCal(onPick) {
 
 /* ---------------- 予約確認・キャンセル ---------------- */
 function loadMine() { return api({ action: 'list' }).then(function (j) { MINE = j.ok ? j.items : []; }); }
+/* ---------------- 友だちに紹介 ---------------- */
+var OA_ADD = 'https://line.me/R/ti/p/@331wgxod';
+var MAP_URL = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('東京都中央区銀座8-7-9');
+function fxT(text, o) { var x = { type: 'text', text: text, wrap: true, size: 'sm', color: '#111111' }; for (var k in (o || {})) x[k] = o[k]; return x; }
+function fxB(label, uri, style) { return style === 'link' ? { type: 'button', style: 'link', height: 'sm', color: '#2a5bd7', action: { type: 'uri', label: label, uri: uri } } : (style === 'primary' ? { type: 'button', style: style, height: 'sm', color: '#7a1f2b', action: { type: 'uri', label: label, uri: uri } } : { type: 'button', style: style, height: 'sm', action: { type: 'uri', label: label, uri: uri } }); }
+function shareCard(r) {
+  var en = L === 'en', head, body, btns, alt;
+  if (r) {
+    head = en ? 'Our plan' : 'ご一緒の予定';
+    var ppl = r.people === '11+' ? (en ? '11 or more guests' : '11名様以上') : (en ? r.people + (r.people == 1 ? ' guest' : ' guests') : r.people + '名様');
+    body = [fxT(fmtD(r.date) + ' ' + r.time, { size: 'xl' }), fxT(en ? 'Booked for ' + ppl + '.' : ppl + 'でご予約済みです。', { margin: 'sm' }), { type: 'separator', margin: 'md' },
+      fxT(en ? 'Ginza 8-7-9, Ryushin Bldg. 4F (5 min from Shimbashi Sta.)\nThe show starts as guests arrive. Please come at the booked time.' : '銀座8-7-9 龍真ビル4F（新橋駅から徒歩5分）\nショーはご到着順に始まります。ご予約のお時間にお越しください。', { size: 'xs', color: '#776e72', margin: 'md' })];
+    if (en) body.push(fxT('ご予約のお時間にお越しください。\nItaru Tomisawa, Magic Bar JOKER', { size: 'xs', color: '#776e72', margin: 'sm' }));
+    btns = [fxB(en ? 'Map' : '地図を見る', MAP_URL, 'primary'), fxB(en ? 'Add us on LINE' : '友だちに追加する', OA_ADD, 'secondary')];
+    alt = en ? 'Magic Bar JOKER: ' + fmtD(r.date) + ' ' + r.time : '銀座 Magic Bar JOKER：' + fmtD(r.date) + ' ' + r.time;
+  } else {
+    head = 'MAGIC BAR';
+    body = en ? [fxT('Close-up magic right in front of you, about 60 minutes at the counter. Magicians change daily.'), fxT('カウンター越しの至近距離マジック（約60分）', { size: 'xs', color: '#776e72', margin: 'sm' }), { type: 'separator', margin: 'md' },
+      fxT('Ginza 8-7-9, Ryushin Bldg. 4F (5 min from Shimbashi Sta.)\nMon–Fri 18:00–1:00 / Sat 18:00–23:00\nItaru Tomisawa, Magic Bar JOKER', { size: 'xs', color: '#776e72', margin: 'md' })]
+      : [fxT('カウンター越し、目の前で起きるマジックを約60分。出演マジシャンは日替わりです。'), { type: 'separator', margin: 'md' },
+      fxT('銀座8-7-9 龍真ビル4F（新橋駅から徒歩5分）\n月〜金 18:00〜25:00／土 18:00〜23:00\n日・祝 定休', { size: 'xs', color: '#776e72', margin: 'md' })];
+    btns = [fxB(en ? 'Book a table' : '予約する', LIFF_URL_SHARE, 'primary'), fxB(en ? 'Add us on LINE' : '友だちに追加する', OA_ADD, 'secondary'), fxB(en ? 'Map' : '地図を見る', MAP_URL, 'link')];
+    alt = en ? 'Magic Bar JOKER, Ginza' : '銀座 Magic Bar JOKERのご紹介';
+  }
+  var msg = { type: 'flex', altText: alt, contents: { type: 'bubble',
+    header: { type: 'box', layout: 'vertical', backgroundColor: '#7a1f2b', paddingAll: '16px', contents: [fxT(head, { size: 'xxs', color: '#f3d9b0' }), fxT(en ? 'Magic Bar JOKER, Ginza' : '銀座 Magic Bar JOKER', { size: 'lg', color: '#ffffff', margin: 'xs' })] },
+    body: { type: 'box', layout: 'vertical', contents: body },
+    footer: { type: 'box', layout: 'vertical', spacing: 'sm', contents: btns } } };
+  if (!liff.isApiAvailable('shareTargetPicker')) { toast(t('shareNA')); return; }
+  liff.shareTargetPicker([msg]).then(function (res) { if (res) toast(t('sent')); }).catch(function () { toast(t('err')); });
+}
+var LIFF_URL_SHARE = 'https://miniapp.line.me/' + LIFF_ID;
 function renderMine() {
   $('#slabels').style.display = 'none';
   var s = $('#scr'), h = '<p class="sub">' + t('onlyMine') + '</p>';
@@ -259,11 +292,13 @@ function renderMine() {
       (r.status !== 'cancelled' ? '<a class="btn o s" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Magic+Bar+JOKER+8-7-9+Ginza+Chuo-ku+Tokyo">' + t('map') + '</a>' : '') +
       (r.status === 'proposed' ? '<button class="btn p s" data-a="accept" data-id="' + r.id + '">' + t('accept') + '</button><button class="btn q s" data-a="decline" data-id="' + r.id + '">' + t('decline') + '</button>' : '') +
       (r.status === 'pending' || r.status === 'confirmed' ? '<button class="btn o s" data-a="change" data-id="' + r.id + '">' + t('reqChange') + '</button>' : '') +
+      (r.status === 'confirmed' ? '<button class="btn o s" data-a="sharebk" data-id="' + r.id + '">' + t('shareWith') + '</button>' : '') +
       (r.status !== 'cancelled' ? '<button class="btn q s" data-a="cancel" data-id="' + r.id + '">' + t('cancel') + '</button>' : '') + '</div></div>';
   });
-  h += '<button class="btn p block" id="nb">' + t('newBook') + '</button>';
+  h += '<button class="btn p block" id="nb">' + t('newBook') + '</button><button class="btn o block" id="sf">' + t('shareFriend') + '</button>';
   s.innerHTML = h;
   $('#nb').onclick = function () { resetB(); setTab('book'); };
+  $('#sf').onclick = function () { shareCard(null); };
   s.querySelectorAll('[data-a]').forEach(function (b) { b.onclick = function () { mineAct(b.dataset.a, MINE.filter(function (r) { return r.id === b.dataset.id; })[0]); }; });
 }
 function doAct(body) {
@@ -271,6 +306,7 @@ function doAct(body) {
     .then(renderMine).catch(function (e) { if (e.message !== 'auth') toast(t('err')); });
 }
 function mineAct(a, r) {
+  if (a === 'sharebk') { shareCard(r); return; }
   if (a === 'cancel') {
     modal('<h3>' + t('cancelQ') + '</h3><p class="note">' + fmtD(r.date) + ' ' + r.time + '</p><button class="btn p block" id="cy">' + t('cancelYes') + '</button><button class="btn q block" id="cn">' + t('keep') + '</button>');
     $('#cy').onclick = function () { this.disabled = true; close(); doAct({ action: 'cancel', id: r.id }); }; $('#cn').onclick = close;
