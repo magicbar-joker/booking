@@ -316,7 +316,8 @@ liff.init({ liffId: LIFF_ID }).then(function () {
   return loadDays().then(function () {
     var d = date && day(date);
     resetB(d && !d.closed ? date : null);
-    if (B.date) { B.step = 1; var now = new Date(); monthOffset = (Number(date.slice(0, 4)) - now.getFullYear()) * 12 + Number(date.slice(5, 7)) - 1 - now.getMonth(); }
+    if (q.get('type') === 'coupon') { B.type = 'coupon'; B.step = 2; }
+    if (B.date) { B.step = B.type ? 2 : 1; var now = new Date(); monthOffset = (Number(date.slice(0, 4)) - now.getFullYear()) * 12 + Number(date.slice(5, 7)) - 1 - now.getMonth(); }
     setTab(q.get('tab') === 'mine' ? 'mine' : 'book');
   });
 }).catch(function (e) {
