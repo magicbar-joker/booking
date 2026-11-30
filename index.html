@@ -95,7 +95,7 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbzHzuzldwItv31YCOZnJbSSzn
 /* ======================================= */
 
 var I = {
- ja:{shareFriend:'友だちに紹介する',shareWith:'一緒に行く方に送る',shareNA:'この端末では紹介機能を使えません',tabBook:'予約',tabMine:'予約確認・キャンセル',titleBook:'予約',titleMine:'予約確認・キャンセル',sl:['種類選択','日時選択','情報入力','予約確認','完了'],
+ ja:{shareIntro:'銀座 Magic Bar JOKERの紹介カードを、LINEの友だちやグループに送れます。お名前やご予約の内容は送られません。',shareFriend:'友だちに紹介する',shareWith:'一緒に行く方に送る',shareNA:'この端末では紹介機能を使えません',tabBook:'予約',tabMine:'予約確認・キャンセル',titleBook:'予約',titleMine:'予約確認・キャンセル',sl:['種類選択','日時選択','情報入力','予約確認','完了'],
   chooseType:'ご予約の種類を選択して下さい',type:'ご予約の種類',normal:'通常のご予約',coupon:'優待券をご利用',
   date:'希望日',time:'希望時間',timeNote:'ご希望のお時間をお選びください。お席はスタッフが確認してご案内いたします。',people:'人数',more:'11名以上',bigNote:'11名以上はお席・ご案内方法をスタッフが確認します。',
   name:'お名前',nameS:'カタカナまたはローマ字',memo:'ご相談事項',memoS:'任意（第2希望・記念日・遅れて合流 など）',serial:'優待券のシリアル番号',
@@ -113,7 +113,7 @@ var I = {
   e_state:'このご予約は状態が変わっています。画面を更新しました。',sent:'送信しました',feeLine:'6,600円（23時までのご入店）／8,800円（23時以降のご入店）',
   feeNote:'税込・ドリンク代は別',approx:'約60分',couponPrice:'優待券の内容による',couponReq:'シリアル番号の入力が必要です',
   charge:'料金：',other:'その他：',cond:'条件：',all:'全員',show:'ショー',drinks:'ドリンク別',voucher:'優待券'},
- en:{shareFriend:'Share with friends',shareWith:'Send to your companions',shareNA:'Sharing is not available on this device',tabBook:'Book',tabMine:'My bookings',titleBook:'Book',titleMine:'My bookings',sl:['Type','Date','Details','Review','Done'],
+ en:{shareIntro:'Send an introduction card for Magic Bar JOKER, Ginza to your LINE friends or groups. Your name and bookings are not included.\n（お店の紹介カードをLINEの友だちに送れます。お名前やご予約の内容は送られません。）',shareFriend:'Share with friends',shareWith:'Send to your companions',shareNA:'Sharing is not available on this device',tabBook:'Book',tabMine:'My bookings',titleBook:'Book',titleMine:'My bookings',sl:['Type','Date','Details','Review','Done'],
   chooseType:'Choose a booking type',type:'Booking type',normal:'Regular booking',coupon:'With a guest voucher',
   date:'Date',time:'Preferred time',timeNote:'Times are preferences. Our staff will confirm your seats.',people:'Guests',more:'11+',bigNote:'For 11+ guests, our staff will check seating.',
   name:'Name',nameS:'Name for the booking',memo:'Notes',memoS:'Optional (2nd choice, celebration, etc.)',serial:'Voucher serial number',
@@ -279,6 +279,13 @@ function shareCard(r) {
   liff.shareTargetPicker([msg]).then(function (res) { if (res) toast(t('sent')); }).catch(function () { toast(t('err')); });
 }
 var LIFF_URL_SHARE = 'https://miniapp.line.me/' + LIFF_ID;
+// リッチメニュー「友だちに紹介」（?share=1）から開いたときの案内。送信はお客様のボタン操作で行う。
+function shareIntro() {
+  modal('<h3>' + t('shareFriend') + '</h3><p class="note" style="white-space:pre-line">' + t('shareIntro') + '</p>' +
+    '<button class="btn p block" id="sy">' + t('shareFriend') + '</button><button class="btn q block" id="sn">' + t('back') + '</button>');
+  $('#sy').onclick = function () { close(); shareCard(null); };
+  $('#sn').onclick = close;
+}
 function renderMine() {
   $('#slabels').style.display = 'none';
   var s = $('#scr'), h = '<p class="sub">' + t('onlyMine') + '</p>';
@@ -355,6 +362,7 @@ liff.init({ liffId: LIFF_ID }).then(function () {
     if (q.get('type') === 'coupon') { B.type = 'coupon'; B.step = 2; }
     if (B.date) { B.step = B.type ? 2 : 1; var now = new Date(); monthOffset = (Number(date.slice(0, 4)) - now.getFullYear()) * 12 + Number(date.slice(5, 7)) - 1 - now.getMonth(); }
     setTab(q.get('tab') === 'mine' ? 'mine' : 'book');
+    if (q.get('share') === '1') shareIntro();
   });
 }).catch(function (e) {
   $('#scr').innerHTML = '<p class="center">LINEアプリから開いてください。<br>Please open this page in the LINE app.</p>';
