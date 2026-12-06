@@ -49,7 +49,8 @@ h2{font-size:18px;margin:2px 0 6px}h3{font-size:14.5px;margin:16px 0 6px}
 .chip[aria-pressed=true]{border-color:var(--enji);background:#fbf1f2;color:var(--enji);font-weight:700}
 .tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .tgrid .chip{padding:7px 0;text-align:center}
-.arrive{background:#fbf1f2;border-left:4px solid var(--enji);border-radius:10px;padding:9px 12px;font-size:13px;margin:12px 0 4px;white-space:pre-line}
+.arrive{background:#fbf1f2;border-left:4px solid var(--enji);border-radius:10px;padding:9px 12px;font-size:13px;margin:12px 0 4px}
+.ph{display:inline-block}
 .arrive b{display:block;color:var(--enji);font-size:12.5px;margin-bottom:2px}
 .chip.ck::before{content:'';display:inline-block;width:12px;height:12px;border:1.5px solid #aaa;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .chip.ck[aria-pressed=true]::before{background:var(--enji);border-color:var(--enji);box-shadow:inset 0 0 0 2px #fff}
@@ -103,22 +104,23 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbzHzuzldwItv31YCOZnJbSSzn
 var I = {
  ja:{shareIntro:'銀座 Magic Bar JOKERの紹介カードを、LINEの友だちやグループに送れます。お名前やご予約の内容は送られません。',shareFriend:'友だちに紹介する',shareWith:'一緒に行く方に送る',shareNA:'この端末では紹介機能を使えません',tabBook:'予約',tabMine:'予約確認・キャンセル',titleBook:'予約',titleMine:'予約確認・キャンセル',sl:['種類選択','日時選択','情報入力','予約確認','完了'],
   chooseType:'ご予約の種類を選択して下さい',type:'ご予約の種類',normal:'通常のご予約',coupon:'優待券をご利用',
-  date:'希望日',time:'ご来店時間',timeNote:'15分ごとにお選びいただけます。お席はスタッフが確認してご案内いたします。',people:'人数',more:'11名以上',bigNote:'11名以上はお席・ご案内方法をスタッフが確認します。',
-  arrive:'ご予約のお時間までに、お店へお越しくださいますようお願いいたします。ショーはご到着順に始まります。',arriveS:'ご来店のお願い',
+  date:'希望日',time:'ご来店時間',timeNote:'15分ごとに|お選びいただけます。\nお席はスタッフが確認して|ご案内いたします。',people:'人数',more:'11名以上',bigNote:'11名以上のときは、|お席とご案内方法を|スタッフが確認いたします。',
+  arrive:'ご予約のお時間までに、|お店へお越しくださいませ。\nショーは、|ご到着順に始まります。\nボックス席でお待ちいただいてから、|カウンター席へご案内する場合も|ございます。',arriveS:'ご来店のお願い',
   name:'お名前',nameS:'カタカナまたはローマ字',memo:'ご要望・備考',serial:'優待券のシリアル番号',
-  opts:'お祝い・ご利用シーン',optsS:'任意・いくつでも',optsNote:'内容はスタッフが確認し、必要に応じてLINEでご連絡いたします。',
-  o_bday:'誕生日のお祝い',o_anniv:'記念日のお祝い',o_surprise:'サプライズ・プロポーズのご相談',o_biz:'接待・ビジネス',o_first:'初めてのご来店',o_eng:'英語でのご案内希望',
-  req:'ご要望',reqS:'任意',reqPh:'例）お祝いする方のお名前、お席のご希望、苦手なもの',
-  note2:'備考・ご連絡事項',note2S:'任意',note2Ph:'例）遅れて合流する方がいる、第2希望の日時',
+  opts:'ご利用シーン・お祝い',optsS:'任意・いくつでも',optsNote:'内容はスタッフが確認し、|必要に応じて|LINEでご連絡いたします。',
+  o_first:'初めてのご来店',o_biz:'接待・ビジネス',o_cele:'お誕生日・記念日・サプライズ',o_eng:'英語でのご案内希望',
+  celeNote:'お誕生日ケーキのご用意や、|マジックでケーキを|登場させる演出も承ります。\nそのほかの演出も、|お気軽にご相談ください。\n料金は内容に合わせて、|別途ご相談させていただきます。',
+  req:'ご要望',reqS:'任意',reqPh:'例）主役の方のお名前、苦手なもの',
+  note2:'備考・ご連絡事項',note2S:'任意',note2Ph:'例）遅れて合流する方がいる',
   next:'次へ',back:'戻る',confirm:'内容の確認',submit:'この内容で申し込む',details:'お客様の情報',
-  pendTitle:'お申し込みありがとうございます',pendBody:'ただいまスタッフがお席を確認しております。確定しましたら、LINEでお知らせいたします。',toMine:'ご予約の確認へ',
+  pendTitle:'お申し込みありがとうございます',pendBody:'ただいまスタッフが|お席を確認しております。\n確定しましたら、|LINEでお知らせいたします。',toMine:'ご予約の確認へ',
   closed:'休',adj:'調整中',st_pending:'お席を確認中',st_confirmed:'ご予約確定',st_proposed:'お時間のご相談',st_change:'変更を確認中',st_cancelled:'キャンセル',
   map:'地図を開く',reqChange:'変更を希望',cancel:'キャンセル',accept:'このお時間で予約する',decline:'今回は見送る',noRes:'ご予約はまだありません。',newBook:'新しく予約する',
   u:'名',code:'受付番号',cancelQ:'このご予約をキャンセルしますか？',cancelYes:'キャンセルする',keep:'やめる',
-  changeTitle:'変更の希望',changeSend:'変更を申し込む',changeNote:'変更はスタッフの確認後に確定します。確定までは元のご予約が有効です。',
+  changeTitle:'変更の希望',changeSend:'変更を申し込む',changeNote:'変更は、|スタッフの確認後に確定します。\n確定までは、|元のご予約が有効です。',
   proposed:'ご案内できるお時間',requested:'変更のご希望',dup:'同じ日の申込がすでにあります。重ねて申し込みますか？',dupYes:'申し込む',
   addr:'銀座8-7-9 龍真ビル4階',onlyMine:'このLINEアカウントでのご予約だけが表示されます。',fromSched:'出演スケジュールで選んだ日付が入っています。',
-  review:'お申し込みのあと、スタッフがお席を確認いたします。確定しましたら、LINEでお知らせいたします。',chooseDate:'先に日付を選んでください',
+  review:'お申し込みのあと、|スタッフがお席を確認いたします。\n確定しましたら、|LINEでお知らせいたします。',chooseDate:'先に日付を選んでください',
   required:'必須項目を入力してください',sending:'送信中…',err:'うまく送れませんでした。時間をおいてもう一度お試しください。',
   e_date:'あいにく、その日時はお選びいただけません。別の日時をお選びください。',e_limit:'お申込み中のご予約が多いため、受け付けできません。お店にご連絡ください。',
   e_state:'このご予約は状態が変わっています。画面を更新しました。',sent:'送信しました',feeLine:'6,600円（23時までのご入店）／8,800円（23時以降のご入店）',
@@ -127,10 +129,11 @@ var I = {
  en:{shareIntro:'Send an introduction card for Magic Bar JOKER, Ginza to your LINE friends or groups. Your name and bookings are not included.\n（お店の紹介カードをLINEの友だちに送れます。お名前やご予約の内容は送られません。）',shareFriend:'Share with friends',shareWith:'Send to your companions',shareNA:'Sharing is not available on this device',tabBook:'Book',tabMine:'My bookings',titleBook:'Book',titleMine:'My bookings',sl:['Type','Date','Details','Review','Done'],
   chooseType:'Choose a booking type',type:'Booking type',normal:'Regular booking',coupon:'With a guest voucher',
   date:'Date',time:'Arrival time',timeNote:'Choose in 15-minute steps. Our staff will confirm your seats.',people:'Guests',more:'11+',bigNote:'For 11+ guests, our staff will check seating.',
-  arrive:'Please arrive by your booking time. The show starts in order of arrival.\n（ご予約のお時間までにお越しください。ショーはご到着順に始まります。）',arriveS:'Arrival',
+  arrive:'Please arrive by your booking time. The show starts in order of arrival. You may be asked to wait at a table before being seated at the counter.\n（ご予約のお時間までにお越しください。ショーはご到着順に始まります。ボックス席でお待ちいただいてから、カウンター席へご案内する場合もございます。）',arriveS:'Arrival',
   name:'Name',nameS:'Name for the booking',memo:'Requests & notes',serial:'Voucher serial number',
   opts:'Occasion',optsS:'Optional, choose any',optsNote:'Our staff will check and contact you on LINE if needed.',
-  o_bday:'Birthday',o_anniv:'Anniversary',o_surprise:'Surprise or proposal',o_biz:'Business entertaining',o_first:'First visit',o_eng:'English-speaking guests',
+  o_first:'First visit',o_biz:'Business entertaining',o_cele:'Birthday, anniversary or surprise',o_eng:'English-speaking guests',
+  celeNote:'We can prepare a birthday cake, or even make the cake appear by magic. Feel free to ask about other ideas, too.\nCharges are separate and will be arranged with you.\n（ケーキのご用意や、マジックでケーキを登場させる演出も承ります。料金は別途ご相談です。）',
   req:'Requests',reqS:'Optional',reqPh:'e.g. name of the person celebrating, seating, anything you would rather avoid',
   note2:'Other notes',note2S:'Optional',note2Ph:'e.g. someone joining later, a second-choice date',
   next:'Next',back:'Back',confirm:'Review',submit:'Send request',details:'Your details',
@@ -175,7 +178,9 @@ function api(body) {
 function errMsg(e) { return { date: t('e_date'), limit: t('e_limit'), state: t('e_state'), name: t('required'), serial: t('required'), people: t('required') }[e] || t('err'); }
 
 function resetB(date) { B = { step: 1, type: null, date: date || null, time: null, people: null, name: '', memo: '', opts: [], req: '', note2: '', serial: '', fromSched: !!date, key: 'k' + Date.now() + Math.random().toString(36).slice(2, 8) }; }
-var OPTS = ['o_bday', 'o_anniv', 'o_surprise', 'o_first', 'o_biz', 'o_eng'];
+var OPTS = ['o_first', 'o_biz', 'o_cele', 'o_eng'];
+// 案内文の改行：「|」は区切り（この位置でだけ折り返す）、「\n」は改行（2026-12-06）
+function ph(s) { return esc(s).split('\n').map(function (l) { return l.split('|').map(function (p) { return '<span class="ph">' + p + '</span>'; }).join(''); }).join('<br>'); }
 // スタッフ向けにまとめる（選択肢は常に日本語。改行はサーバーで空白になるので「／」で区切る）
 function buildMemo() {
   var p = [];
@@ -184,7 +189,7 @@ function buildMemo() {
   if (B.note2) p.push('備考：' + B.note2);
   return p.join('／');
 }
-function arriveBox() { return '<div class="arrive"><b>' + t('arriveS') + '</b>' + esc(t('arrive')) + '</div>'; }
+function arriveBox() { return '<div class="arrive"><b>' + t('arriveS') + '</b>' + ph(t('arrive')) + '</div>'; }
 
 /* ---------------- 予約 ---------------- */
 function renderBook() {
@@ -204,10 +209,10 @@ function renderBook() {
   } else if (B.step === 2) {
     var d = B.date && day(B.date);
     s.innerHTML = '<h2>' + t('date') + '</h2>' + (B.fromSched ? '<p class="sub">' + t('fromSched') + '</p>' : '') + calHTML() +
-      '<h3>' + t('time') + '</h3><p class="sub">' + t('timeNote') + '</p><div class="' + (d ? 'tgrid' : 'chips') + '" id="tc">' +
+      '<h3>' + t('time') + '</h3><p class="sub">' + ph(t('timeNote')) + '</p><div class="' + (d ? 'tgrid' : 'chips') + '" id="tc">' +
       (d ? d.times.map(function (x) { return '<button class="chip" data-v="' + x + '" aria-pressed="' + (B.time === x) + '">' + x + '</button>'; }).join('') : '<span class="note">' + t('chooseDate') + '</span>') + '</div>' + arriveBox() +
       '<h3>' + t('people') + '</h3><div class="chips" id="pc">' + [1,2,3,4,5,6,7,8,9,10].map(function (n) { return '<button class="chip" data-v="' + n + '" aria-pressed="' + (B.people == n) + '">' + n + '</button>'; }).join('') +
-      '<button class="chip" data-v="11+" aria-pressed="' + (B.people === '11+') + '">' + t('more') + '</button></div>' + (B.people === '11+' ? '<p class="note">' + t('bigNote') + '</p>' : '') +
+      '<button class="chip" data-v="11+" aria-pressed="' + (B.people === '11+') + '">' + t('more') + '</button></div>' + (B.people === '11+' ? '<p class="note">' + ph(t('bigNote')) + '</p>' : '') +
       '<button class="btn p block" id="n2" ' + (B.date && B.time && B.people ? '' : 'disabled') + '>' + t('next') + '</button><button class="btn q block" id="b2">' + t('back') + '</button>';
     bindCal(function (iso) { B.date = iso; var dd = day(iso); if (!dd || dd.times.indexOf(B.time) < 0) B.time = null; renderBook(); });
     s.querySelectorAll('#tc .chip').forEach(function (b) { b.onclick = function () { B.time = b.dataset.v; renderBook(); }; });
@@ -218,14 +223,15 @@ function renderBook() {
       (B.type === 'coupon' ? '<label class="f">' + t('serial') + '</label><input type="text" id="fs" maxlength="40" value="' + esc(B.serial) + '">' : '') +
       '<label class="f">' + t('opts') + ' <span>' + t('optsS') + '</span></label><div class="chips" id="oc">' +
       OPTS.map(function (k) { return '<button class="chip ck" data-k="' + k + '" aria-pressed="' + (B.opts.indexOf(k) >= 0) + '">' + t(k) + '</button>'; }).join('') + '</div>' +
-      '<p class="note" style="margin:6px 0 0">' + t('optsNote') + '</p>' +
+      '<div class="arrive" id="cn" style="display:' + (B.opts.indexOf('o_cele') >= 0 ? 'block' : 'none') + '">' + ph(t('celeNote')) + '</div>' +
+      '<p class="note" style="margin:6px 0 0">' + ph(t('optsNote')) + '</p>' +
       '<label class="f">' + t('req') + ' <span>' + t('reqS') + '</span></label><textarea id="fr" maxlength="100" placeholder="' + esc(t('reqPh')) + '">' + esc(B.req) + '</textarea>' +
       '<label class="f">' + t('note2') + ' <span>' + t('note2S') + '</span></label><textarea id="fo" maxlength="100" placeholder="' + esc(t('note2Ph')) + '">' + esc(B.note2) + '</textarea>' +
       '<button class="btn p block" id="n3">' + t('confirm') + '</button><button class="btn q block" id="b3">' + t('back') + '</button>';
     function keep() { B.name = $('#fn').value.trim(); B.req = $('#fr').value.trim(); B.note2 = $('#fo').value.trim(); if ($('#fs')) B.serial = $('#fs').value.trim(); }
     s.querySelectorAll('#oc .chip').forEach(function (b) { b.onclick = function () {
       var k = b.dataset.k, i = B.opts.indexOf(k); if (i >= 0) B.opts.splice(i, 1); else B.opts.push(k);
-      b.setAttribute('aria-pressed', String(i < 0)); }; });
+      b.setAttribute('aria-pressed', String(i < 0)); $('#cn').style.display = B.opts.indexOf('o_cele') >= 0 ? 'block' : 'none'; }; });
     $('#n3').onclick = function () {
       keep(); B.opts.sort(function (a, b) { return OPTS.indexOf(a) - OPTS.indexOf(b); }); B.memo = buildMemo();
       if (!B.name || (B.type === 'coupon' && !B.serial)) { toast(t('required')); return; } B.step = 4; renderBook(); };
@@ -234,12 +240,12 @@ function renderBook() {
     s.innerHTML = '<h2>' + t('confirm') + '</h2><div class="sum">' + row(t('type'), B.type === 'coupon' ? t('coupon') : t('normal')) + row(t('date'), fmtD(B.date)) + row(t('time'), B.time) +
       row(t('people'), B.people + t('u')) + row(t('name'), esc(B.name)) + (B.serial ? row(t('serial'), esc(B.serial)) : '') +
       (B.opts.length ? row(t('opts'), B.opts.map(t).join(L === 'ja' ? '、' : ', ')) : '') + (B.req ? row(t('req'), esc(B.req)) : '') + (B.note2 ? row(t('note2'), esc(B.note2)) : '') + '</div>' +
-      arriveBox() + '<p class="note" style="margin-top:10px">' + t('review') + '</p><button class="btn p block" id="sub">' + t('submit') + '</button><button class="btn q block" id="b4">' + t('back') + '</button>';
+      arriveBox() + '<p class="note" style="margin-top:10px">' + ph(t('review')) + '</p><button class="btn p block" id="sub">' + t('submit') + '</button><button class="btn q block" id="b4">' + t('back') + '</button>';
     $('#b4').onclick = function () { B.step = 3; renderBook(); };
     $('#sub').onclick = function () { submit(false); };
   } else {
     var r = B.result;
-    s.innerHTML = '<div class="done"><div class="ic">⏳</div><h2>' + t('pendTitle') + '</h2><p>' + t('pendBody') + '</p><div class="sum" style="text-align:left">' +
+    s.innerHTML = '<div class="done"><div class="ic">⏳</div><h2>' + t('pendTitle') + '</h2><p>' + ph(t('pendBody')) + '</p><div class="sum" style="text-align:left">' +
       row(t('code'), r.id) + row(t('date'), fmtD(r.date)) + row(t('time'), r.time) + row(t('people'), r.people + t('u')) + row('', badge(r.status)) + '</div>' + arriveBox() +
       '<button class="btn p block" id="tm">' + t('toMine') + '</button><button class="btn o block" id="sf">' + t('shareFriend') + '</button></div>';
     $('#tm').onclick = function () { setTab('mine'); };
@@ -356,7 +362,7 @@ function mineAct(a, r) {
   else if (a === 'decline') { doAct({ action: 'decline', id: r.id }); }
   else if (a === 'change') {
     var open = DAYS.filter(function (d) { return !d.closed && d.times.length; });
-    modal('<h3>' + t('changeTitle') + '</h3><p class="note">' + t('changeNote') + '</p><label class="f">' + t('date') + '</label><select id="cd">' +
+    modal('<h3>' + t('changeTitle') + '</h3><p class="note">' + ph(t('changeNote')) + '</p><label class="f">' + t('date') + '</label><select id="cd">' +
       open.map(function (d) { return '<option value="' + d.date + '"' + (d.date === r.date ? ' selected' : '') + '>' + fmtD(d.date) + '</option>'; }).join('') + '</select>' +
       '<label class="f">' + t('time') + '</label><select id="ct"></select><label class="f">' + t('people') + '</label><select id="cp">' +
       ['1','2','3','4','5','6','7','8','9','10','11+'].map(function (p) { return '<option' + (p === String(r.people) ? ' selected' : '') + '>' + p + '</option>'; }).join('') + '</select>' +
