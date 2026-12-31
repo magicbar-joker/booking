@@ -123,8 +123,8 @@ var I = {
   review:'お申し込みのあと、|スタッフがお席を確認いたします。\n確定しましたら、|LINEでお知らせいたします。',chooseDate:'先に日付を選んでください',
   required:'必須項目を入力してください',sending:'送信中…',err:'うまく送れませんでした。時間をおいてもう一度お試しください。',
   e_date:'あいにく、その日時はお選びいただけません。別の日時をお選びください。',e_limit:'お申込み中のご予約が多いため、受け付けできません。お店にご連絡ください。',
-  e_state:'このご予約は状態が変わっています。画面を更新しました。',sent:'送信しました',feeLine:'6,600円（23時までのご入店）／8,800円（23時以降のご入店）',
-  feeNote:'税込・ドリンク代は別',approx:'約60分',couponPrice:'優待券の内容による',couponReq:'シリアル番号の入力が必要です',
+  e_state:'このご予約は状態が変わっています。画面を更新しました。',sent:'送信しました',feeLine:'お一人様 7,700円（キープボトル会員様は6,600円）',
+  feeNote:'税込・ドリンク代は別。22時以降にご来店の場合は、お会計にサービス料10%を頂戴します',approx:'約60分',couponPrice:'優待券の内容による',couponReq:'シリアル番号の入力が必要です',
   charge:'料金：',other:'その他：',cond:'条件：',all:'全員',show:'ショー',drinks:'ドリンク別',voucher:'優待券'},
  en:{shareIntro:'Send an introduction card for Magic Bar JOKER, Ginza to your LINE friends or groups. Your name and bookings are not included.\n（お店の紹介カードをLINEの友だちに送れます。お名前やご予約の内容は送られません。）',shareFriend:'Share with friends',shareWith:'Send to your companions',shareNA:'Sharing is not available on this device',tabBook:'Book',tabMine:'My bookings',titleBook:'Book',titleMine:'My bookings',sl:['Type','Date','Details','Review','Done'],
   chooseType:'Choose a booking type',type:'Booking type',normal:'Regular booking',coupon:'With a guest voucher',
@@ -147,8 +147,8 @@ var I = {
   review:'After you send your request, our staff will check seat availability and confirm on LINE.',chooseDate:'Choose a date first',
   required:'Please fill in the required fields',sending:'Sending…',err:'Could not send. Please try again later.',
   e_date:'Sorry, that date and time is not available. Please choose another.',e_limit:'You have too many open requests. Please contact us.',
-  e_state:'This booking has changed. The screen has been refreshed.',sent:'Sent',feeLine:'¥6,600 if you arrive by 23:00, ¥8,800 after 23:00',
-  feeNote:'Tax included, drinks extra',approx:'about 60 min',couponPrice:'As per voucher',couponReq:'Voucher serial number required',
+  e_state:'This booking has changed. The screen has been refreshed.',sent:'Sent',feeLine:'¥7,700 per person (¥6,600 for bottle-keep members)',
+  feeNote:'Tax included, drinks extra. A 10% service charge is added to the bill for arrivals at 22:00 or later.（22時以降にご来店の場合は、お会計にサービス料10%を頂戴します）',approx:'about 60 min',couponPrice:'As per voucher',couponReq:'Voucher serial number required',
   charge:'Charge: ',other:'Note: ',cond:'Required: ',all:'All',show:'Show',drinks:'Drinks extra',voucher:'Voucher'}
 };
 var L = 'ja', TAB = 'book', DAYS = [], MINE = [], idToken = null, B, monthOffset = 0;
@@ -198,7 +198,7 @@ function renderBook() {
   if (B.step === 1) {
     s.innerHTML = '<h2 style="text-align:center">' + t('chooseType') + '</h2>' +
       '<button class="opt" data-t="normal" aria-pressed="' + (B.type === 'normal') + '"><span class="rd"></span><span style="flex:1"><span class="tg r">' + t('all') + '</span><span class="tg">' + t('show') + '</span><span class="tg">' + t('drinks') + '</span>' +
-      '<div class="nm">' + t('normal') + '</div><div class="pr">' + (L === 'ja' ? '6,600円〜' : 'From ¥6,600') + '<small>' + t('approx') + '</small></div>' +
+      '<div class="nm">' + t('normal') + '</div><div class="pr">' + (L === 'ja' ? '7,700円' : '¥7,700') + '<small>' + t('approx') + '</small></div>' +
       '<div class="cd"><span>' + t('charge') + '</span>' + t('feeLine') + '</div><div class="cd"><span>' + t('other') + '</span>' + t('feeNote') + '</div></span></button>' +
       '<button class="opt" data-t="coupon" aria-pressed="' + (B.type === 'coupon') + '"><span class="rd"></span><span style="flex:1"><span class="tg r">' + t('voucher') + '</span>' +
       '<div class="nm">' + t('coupon') + '</div><div class="pr">' + t('couponPrice') + '<small>' + t('approx') + '</small></div>' +
